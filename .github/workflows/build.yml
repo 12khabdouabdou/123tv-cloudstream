@@ -23,11 +23,10 @@ jobs:
           distribution: temurin
           java-version: 17
 
-      - name: Set up Android SDK
-        uses: android-actions/setup-android@v3
-
       - name: Build plugin
         run: |
+          # ubuntu-latest already ships with the Android SDK installed (ANDROID_HOME)
+          echo "ANDROID_HOME=$ANDROID_HOME"
           chmod +x gradlew
           ./gradlew make makePluginsJson
 
