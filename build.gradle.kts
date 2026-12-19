@@ -27,17 +27,16 @@ allprojects {
 
 subprojects {
     apply(plugin = "com.android.library")
-    apply(plugin = "kotlin-android")
+    apply(plugin = "org.jetbrains.kotlin.android")
     apply(plugin = "com.lagradost.cloudstream3.gradle")
 
-    cloudstream {
+    configure<CloudstreamExtension> {
         // When running through github workflow, GITHUB_REPOSITORY contains owner/repo
         setRepo(System.getenv("GITHUB_REPOSITORY") ?: "https://github.com/12khabdouabdou/123tv-cloudstream")
-
         authors = listOf("dz")
     }
 
-    android {
+    configure<BaseExtension> {
         namespace = "com.onethreetv"
 
         defaultConfig {
@@ -50,18 +49,18 @@ subprojects {
             sourceCompatibility = JavaVersion.VERSION_1_8
             targetCompatibility = JavaVersion.VERSION_1_8
         }
+    }
 
-        tasks.withType<org.jetbrains.kotlin.gradle.tasks.KotlinJvmCompile> {
-            compilerOptions {
-                jvmTarget.set(org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_1_8)
-                freeCompilerArgs.addAll(
-                    listOf(
-                        "-Xno-call-assertions",
-                        "-Xno-param-assertions",
-                        "-Xno-receiver-assertions"
-                    )
+    tasks.withType<org.jetbrains.kotlin.gradle.tasks.KotlinJvmCompile> {
+        compilerOptions {
+            jvmTarget.set(org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_1_8)
+            freeCompilerArgs.addAll(
+                listOf(
+                    "-Xno-call-assertions",
+                    "-Xno-param-assertions",
+                    "-Xno-receiver-assertions"
                 )
-            }
+            )
         }
     }
 
