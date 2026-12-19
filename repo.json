@@ -1,0 +1,8 @@
+{
+    "name": "123TV | dz",
+    "description": "إضافة CloudStream لمشاهدة مباريات وقنوات 123TV مباشرة",
+    "manifestVersion": 1,
+    "pluginLists": [
+        "https://raw.githubusercontent.com/12khabdouabdou/123tv-cloudstream/builds/plugins.json"
+    ]
+}
